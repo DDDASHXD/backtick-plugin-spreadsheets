@@ -1,0 +1,23 @@
+{
+  "name": "backtick-plugin-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "backtick-plugin",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && npm run build && npm run example:document && node --test test.mjs",
+    "watch": "backtick-plugin --watch",
+    "example:document": "cd examples/document && backtick-plugin"
+  },
+  "devDependencies": {
+    "@backticknotes/plugin-sdk": "https://github.com/DDDASHXD/backtick-plugin-sdk/releases/download/v1.2.0/backticknotes-plugin-sdk-1.2.0.tgz",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "fflate": "^0.8.4",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

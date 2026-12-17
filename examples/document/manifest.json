@@ -1,0 +1,13 @@
+{
+  "id": "template.records",
+  "apiVersion": 3,
+  "name": "Records",
+  "version": "1.0.0",
+  "author": "Backtick template",
+  "license": "MIT",
+  "description": "A minimal document provider with a structured value.",
+  "scopes": ["instance"],
+  "documents": [{ "id": "entry", "label": "Entry" }],
+  "client": true,
+  "server": true
+}

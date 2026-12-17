@@ -1,0 +1,21 @@
+{
+  "apiVersion": 3,
+  "id": "template.hello",
+  "name": "Hello",
+  "version": "3.2.0",
+  "author": "Your name",
+  "description": "A workspace view, a command and an authenticated endpoint for exploring Backtick extensions.",
+  "license": "MIT",
+  "repository": "https://github.com/DDDASHXD/backtick-plugin-template",
+  "view": "Open hello",
+  "presentation": {
+    "title": "Hello",
+    "scope": "workspace",
+    "icon": "plugin"
+  },
+  "scopes": [
+    "personal"
+  ],
+  "client": true,
+  "server": true
+}
