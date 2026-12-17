@@ -1,38 +1,20 @@
-# Backtick extension starter
+# Spreadsheets for Backtick
 
-Build a native extension for [Backtick](https://github.com/DDDASHXD/Backtick). This starter targets **Backtick 0.0.3+, API 3 and SDK 1.2.0**. Its three entries can run independently.
+A document type for [Backtick](https://github.com/DDDASHXD/Backtick) 0.0.3 or newer (API 3, SDK 1.2.0). Spreadsheets are notes: they show up in the library, take tags and folders, and open in the same content view as the markdown editor. The grid fills that view. The name, tags and share link live in the top bar.
 
-| Entry | Where it runs | What you can try |
-| --- | --- | --- |
-| [View](src/main.tsx) | A React root in a shadow DOM | Open **Hello** from the workspace. Check the connection to the server. |
-| [Client](src/client.ts) | The signed-in app shell | Run **Show workspace summary** in the command palette. The command reads current state each time. |
-| [Server](src/server.ts) | Backtick’s Node process | The authenticated GET handler returns the installed version. It writes no data. |
+Choose **New → New Spreadsheet**. Cells accept text, numbers and formulas (`=A1+B1`, `=SUM(A1:A4)`, plus `AVERAGE`, `MIN`, `MAX` and `COUNT`). Arrow keys move the selection, and the sheet saves on its own.
 
-## Build your first ZIP
+## Build
 
-Use this repository as a template. Install Node 22 and npm, then run these commands from your copy.
+Use Node 22 and npm from this directory.
 
 ```sh
 npm ci
 npm test
 ```
 
-The test script typechecks, builds and exercises the packaged entries. Upload **plugin.zip** in **Admin settings → Plugin store**, review it and enable it on a disposable instance. Activate **Hello** under **Settings → Plugins**. The view should show the same version as [manifest.json](manifest.json).
+`npm test` typechecks, builds **plugin.zip** and checks the document provider. Install that archive from **Admin settings → Plugin store** and enable it on the instance. The durable type is `notes.spreadsheet:sheet`. Keep that id stable after release.
 
-**Only install trusted archives.** Native client code runs in your session. Server code runs with Backtick’s privileges as soon as the administrator enables it. Personal activation controls when the UI appears. It does not isolate code.
+For a reload loop on a disposable instance, set `BACKTICK_EXTENSION_DIR` to this checkout and run `npm run watch`. See [docs/getting-started.md](docs/getting-started.md). That directory is trusted.
 
-## Try a typed document
-
-The [separate document example](examples/document) uses its own manifest. Install examples/document/plugin.zip to try an editor, title renderer, validation and public output. The starter and example use distinct IDs. Each can be installed on its own.
-
-For fast iteration use `npm run watch` with the [local loader](docs/getting-started.md). That mode grants instance-wide trust to the configured directory.
-
-## Make it yours
-
-Change the manifest ID, name, author, license and repository before distribution. Keep the ID stable after release. Remove entries you don’t use along with their manifest switches and corresponding tests. No separate frontend server is required.
-
-- [Choose an entry and learn the lifecycle](docs/README.md)
-- [Build a document provider](docs/documents.md)
-- [Extend or replace the interface](docs/client.md)
-- [Use native services and handle HTTP](docs/server.md)
-- [Test, publish and recover](docs/packaging-and-publishing.md)
+Shared and published links render the calculated sheet. Editing still happens in the workspace.
