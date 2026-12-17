@@ -3,7 +3,7 @@
   "id": "notes.spreadsheet",
   "name": "Spreadsheets",
   "version": "1.0.0",
-  "author": "Sebastian Skov Nielsen",
+  "author": "SKXV",
   "description": "A spreadsheet document that sits beside notes, with tags, folders and the editor chrome.",
   "license": "MIT",
   "repository": "https://github.com/DDDASHXD/backtick-plugin-spreadsheets",
